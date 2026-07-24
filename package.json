@@ -1,0 +1,35 @@
+{
+  "name": "veltra-mcp",
+  "version": "0.1.0",
+  "description": "Model Context Protocol server for the Veltra wallet trade-history API: give AI assistants get_wallet_history and estimate_wallet tools.",
+  "type": "module",
+  "engines": {
+    "node": ">=18"
+  },
+  "bin": {
+    "veltra-mcp": "./dist/server.js"
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "typecheck": "tsc --noEmit",
+    "test": "tsx --test test/*.test.ts",
+    "start": "tsx src/server.ts",
+    "prepublishOnly": "npm run build"
+  },
+  "keywords": ["solana", "veltra", "mcp", "model-context-protocol", "ai", "trade-history"],
+  "license": "MIT",
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.0.0",
+    "zod": "^3.23.0"
+  },
+  "devDependencies": {
+    "@types/node": "^20",
+    "tsx": "^4.19.2",
+    "typescript": "^5.6.3"
+  }
+}
