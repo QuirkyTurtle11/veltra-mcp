@@ -1,8 +1,8 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
-import { getWalletHistory, estimateWallet, type VeltraLike } from '../src/tools.js'
+import { getWalletHistory, type VeltraLike } from '../src/tools.js'
 import { VeltraError } from '../src/veltra/index.js'
-import type { HistoryPage, WalletEstimate } from '../src/veltra/index.js'
+import type { HistoryPage } from '../src/veltra/index.js'
 
 const samplePage: HistoryPage = {
   wallet: 'W',
@@ -19,9 +19,6 @@ const samplePage: HistoryPage = {
 const okClient: VeltraLike = {
   async getPage() {
     return samplePage
-  },
-  async estimate() {
-    return [{ address: 'W', estimateType: 'exact', estimatedTradeCount: 500, estimatedSeconds: 2 } as WalletEstimate]
   },
 }
 
@@ -42,27 +39,15 @@ test('get_wallet_history defaults limit to 100', async () => {
       seenLimit = opts.limit
       return samplePage
     },
-    async estimate() {
-      return []
-    },
   }
   await getWalletHistory(client, { address: 'W' })
   assert.equal(seenLimit, 100)
-})
-
-test('estimate_wallet returns the estimate as text', async () => {
-  const res = await estimateWallet(okClient, { address: 'W' })
-  const payload = JSON.parse(res.content[0].text)
-  assert.equal(payload.estimatedTradeCount, 500)
 })
 
 test('API errors become an isError tool result, not a throw', async () => {
   const failing: VeltraLike = {
     async getPage() {
       throw new VeltraError(401, 'Invalid or inactive API key', 'INVALID_SESSION')
-    },
-    async estimate() {
-      return []
     },
   }
   const res = await getWalletHistory(failing, { address: 'W' })

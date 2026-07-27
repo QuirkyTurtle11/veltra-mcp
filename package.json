@@ -1,7 +1,7 @@
 {
   "name": "veltra-mcp",
   "version": "0.1.0",
-  "description": "Model Context Protocol server for the Veltra wallet trade-history API: give AI assistants get_wallet_history and estimate_wallet tools.",
+  "description": "Model Context Protocol server for the Veltra wallet trade-history API: gives AI assistants a get_wallet_history tool.",
   "type": "module",
   "engines": {
     "node": ">=18"

@@ -2,14 +2,13 @@
 
 A [Model Context Protocol](https://modelcontextprotocol.io) server for the
 [Veltra](https://veltrabot.com) wallet trade-history API. It gives AI assistants (Claude
-Desktop, Cursor, etc.) tools to look up any wallet's trade history and estimate its size.
+Desktop, Cursor, etc.) a tool to look up any wallet's complete trade history.
 
 ## Tools
 
 | Tool | What it does | Needs API key |
 | --- | --- | --- |
 | `get_wallet_history` | Fetch a wallet's newest trades (up to `limit`), plus total trade count and a pagination cursor. Args: `address`, `chain?`, `limit?`. | Yes |
-| `estimate_wallet` | Estimate how many trades a wallet has, with a few samples. Args: `address`, `chain?`. | No |
 
 ## Install & configure
 
@@ -52,8 +51,8 @@ Add to `.cursor/mcp.json` (or the global MCP settings):
 }
 ```
 
-Restart the assistant, and you can ask things like *"use veltra to estimate wallet X"* or
-*"get the last 50 trades for wallet Y on ethereum."*
+Restart the assistant, and you can ask things like *"get the last 50 trades for wallet X"* or
+*"pull wallet Y's trade history on ethereum and work out its realized PnL."*
 
 ## Run from source
 

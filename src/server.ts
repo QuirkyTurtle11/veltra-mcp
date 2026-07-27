@@ -5,7 +5,6 @@
  *
  * Tools:
  *   - get_wallet_history(address, chain?, limit?)  (needs VELTRA_API_KEY)
- *   - estimate_wallet(address, chain?)             (no key required)
  *
  * Configure it in your assistant (e.g. Claude Desktop) — see the README.
  */
@@ -14,10 +13,11 @@ import { McpServer } from '@modelcontextprotocol/sdk/server/mcp.js'
 import { StdioServerTransport } from '@modelcontextprotocol/sdk/server/stdio.js'
 import { z } from 'zod'
 import { Veltra } from './veltra/index.js'
-import { getWalletHistory, estimateWallet } from './tools.js'
+import { getWalletHistory } from './tools.js'
 
-// A placeholder key still lets estimate_wallet (which is unauthenticated) work; get_wallet_history
-// will surface a clear 401 from the API if the key is missing/invalid.
+// Deliberately not throwing when the key is unset: the server still starts, and the missing key
+// surfaces as a readable 401 inside the assistant on the first call. Failing at startup instead
+// would only show the user a generic "server failed to start" with nothing to act on.
 const client = new Veltra({ apiKey: process.env.VELTRA_API_KEY ?? 'none' })
 
 const server = new McpServer({ name: 'veltra', version: '0.1.0' })
@@ -37,21 +37,6 @@ server.registerTool(
     },
   },
   async (args) => getWalletHistory(client, args)
-)
-
-server.registerTool(
-  'estimate_wallet',
-  {
-    title: 'Estimate wallet size',
-    description:
-      'Estimate how many trades a wallet has (and get a few sample trades) before committing to a ' +
-      'full fetch. No API key required.',
-    inputSchema: {
-      address: z.string().describe('The wallet address to estimate.'),
-      chain: z.string().optional().describe('Chain slug (default: sol).'),
-    },
-  },
-  async (args) => estimateWallet(client, args)
 )
 
 async function main() {

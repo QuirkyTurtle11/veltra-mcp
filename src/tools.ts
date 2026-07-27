@@ -4,7 +4,7 @@
  */
 
 import { VeltraError } from './veltra/index.js'
-import type { HistoryPage, WalletEstimate } from './veltra/index.js'
+import type { HistoryPage } from './veltra/index.js'
 
 export interface ToolResult {
   // Index signature so this structurally matches the MCP SDK's CallToolResult type.
@@ -16,7 +16,6 @@ export interface ToolResult {
 /** The slice of the Veltra client these tools use (so tests can pass a fake). */
 export interface VeltraLike {
   getPage(opts: { address: string; chain?: string; limit?: number }): Promise<HistoryPage>
-  estimate(addresses: string[], chain?: string): Promise<WalletEstimate[]>
 }
 
 export async function getWalletHistory(
@@ -38,18 +37,6 @@ export async function getWalletHistory(
       trades: page.trades,
     }
     return textResult(JSON.stringify(payload, null, 2))
-  } catch (err) {
-    return errorResult(err)
-  }
-}
-
-export async function estimateWallet(
-  client: VeltraLike,
-  args: { address: string; chain?: string }
-): Promise<ToolResult> {
-  try {
-    const [estimate] = await client.estimate([args.address], args.chain)
-    return textResult(JSON.stringify(estimate, null, 2))
   } catch (err) {
     return errorResult(err)
   }
