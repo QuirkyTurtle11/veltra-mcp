@@ -1,5 +1,8 @@
 # veltra-mcp
 
+[![npm version](https://img.shields.io/npm/v/veltra-mcp.svg)](https://www.npmjs.com/package/veltra-mcp)
+[![license](https://img.shields.io/npm/l/veltra-mcp.svg)](./LICENSE)
+
 A [Model Context Protocol](https://modelcontextprotocol.io) server for the
 [Veltra](https://veltrabot.com) wallet trade-history API. It gives AI assistants (Claude
 Desktop, Cursor, etc.) a tool to look up any wallet's complete trade history.
@@ -13,11 +16,8 @@ Desktop, Cursor, etc.) a tool to look up any wallet's complete trade history.
 ## Install & configure
 
 The server runs over stdio and is launched by your assistant. Point your MCP client at it and
-set `VELTRA_API_KEY` (get a key at [veltrabot.com](https://veltrabot.com)).
-
-> **Not on npm yet.** The `npx` configs below are what you'll use once it is published. Until
-> then, clone and build, then point your client at the built entry file — see
-> [Run from source](#run-from-source).
+set `VELTRA_API_KEY` (get a key at [veltrabot.com](https://veltrabot.com)). There is nothing to
+install first: `npx` fetches the package on the assistant's first launch.
 
 ### Claude Desktop
 
@@ -54,17 +54,30 @@ Add to `.cursor/mcp.json` (or the global MCP settings):
 Restart the assistant, and you can ask things like *"get the last 50 trades for wallet X"* or
 *"pull wallet Y's trade history on ethereum and work out its realized PnL."*
 
-## Run from source
+Requires Node.js 18+.
 
-Until the npm package is published, clone and build, then point your MCP client at the built
-entry file with an absolute path:
+## More
+
+- [API documentation](https://veltrabot.com/docs)
+- [Pricing](https://veltrabot.com/docs/pricing) (100,000 trades free, no card)
+- [veltra-sdk](https://github.com/QuirkyTurtle11/veltra-sdk) for the same API from TypeScript
+- [veltra-cli](https://github.com/QuirkyTurtle11/veltra-cli) for the same API from a terminal
+
+## Contributing
 
 ```bash
 git clone https://github.com/QuirkyTurtle11/veltra-mcp
 cd veltra-mcp
 npm install
+npm run typecheck
+npm test
 npm run build
 ```
+
+CI runs all three on every push and pull request.
+
+To point a client at your local build instead of the published package, swap the command for
+an absolute path to the built entry file:
 
 ```json
 {
@@ -78,24 +91,8 @@ npm run build
 }
 ```
 
-To run it directly for a quick check (it speaks MCP over stdio, so it will sit waiting for a
-client rather than printing anything):
-
-```bash
-VELTRA_API_KEY=your-key npm start
-```
-
-Requires Node.js 18+.
-
-## Development
-
-```bash
-npm run typecheck
-npm test
-npm run build
-```
-
-CI runs all three on every push and pull request.
+Running it directly (`VELTRA_API_KEY=your-key npm start`) is a valid smoke test, but it speaks
+MCP over stdio, so it sits waiting for a client rather than printing anything.
 
 ## License
 

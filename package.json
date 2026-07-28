@@ -21,7 +21,23 @@
     "start": "tsx src/server.ts",
     "prepublishOnly": "npm run build"
   },
-  "keywords": ["solana", "veltra", "mcp", "model-context-protocol", "ai", "trade-history"],
+  "keywords": [
+    "solana",
+    "veltra",
+    "mcp",
+    "model-context-protocol",
+    "ai",
+    "trade-history"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/QuirkyTurtle11/veltra-mcp.git"
+  },
+  "homepage": "https://veltrabot.com/docs",
+  "bugs": {
+    "url": "https://github.com/QuirkyTurtle11/veltra-mcp/issues"
+  },
+  "author": "Veltra",
   "license": "MIT",
   "dependencies": {
     "@modelcontextprotocol/sdk": "^1.0.0",
