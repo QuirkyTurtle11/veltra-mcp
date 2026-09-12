@@ -4,7 +4,7 @@
 [![license](https://img.shields.io/npm/l/veltra-mcp.svg)](./LICENSE)
 
 A [Model Context Protocol](https://modelcontextprotocol.io) server for the
-[Veltra](https://veltrabot.com) wallet trade-history API. It gives AI assistants (Claude
+[Veltra](https://veltradata.io) wallet trade-history API. It gives AI assistants (Claude
 Desktop, Cursor, etc.) a tool to look up any wallet's complete trade history.
 
 ## Tools
@@ -16,7 +16,7 @@ Desktop, Cursor, etc.) a tool to look up any wallet's complete trade history.
 ## Install & configure
 
 The server runs over stdio and is launched by your assistant. Point your MCP client at it and
-set `VELTRA_API_KEY` (get a key at [veltrabot.com](https://veltrabot.com)). There is nothing to
+set `VELTRA_API_KEY` (get a key at [veltradata.io](https://veltradata.io)). There is nothing to
 install first: `npx` fetches the package on the assistant's first launch.
 
 ### Claude Desktop
@@ -58,8 +58,8 @@ Requires Node.js 18+.
 
 ## More
 
-- [API documentation](https://veltrabot.com/docs)
-- [Pricing](https://veltrabot.com/docs/pricing) (100,000 trades free, no card)
+- [API documentation](https://veltradata.io/docs)
+- [Pricing](https://veltradata.io/docs/pricing) (100,000 trades free, no card)
 - [veltra-sdk](https://github.com/QuirkyTurtle11/veltra-sdk) for the same API from TypeScript
 - [veltra-cli](https://github.com/QuirkyTurtle11/veltra-cli) for the same API from a terminal
 
