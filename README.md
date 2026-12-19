@@ -4,8 +4,10 @@
 [![license](https://img.shields.io/npm/l/veltra-mcp.svg)](./LICENSE)
 
 A [Model Context Protocol](https://modelcontextprotocol.io) server for the
-[Veltra](https://veltradata.io) wallet trade-history API. It gives AI assistants (Claude
-Desktop, Cursor, etc.) a tool to look up any wallet's complete trade history.
+[Veltra](https://veltradata.io) wallet trade-history API. Ask Claude Code, Claude Desktop,
+Cursor or any MCP client about a wallet address and it calls `get_wallet_history` on its own,
+getting back the wallet's most recent trades (100 by default, more if you ask) and the total
+number of trades the wallet has made.
 
 ## Tools
 
