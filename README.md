@@ -19,6 +19,14 @@ The server runs over stdio and is launched by your assistant. Point your MCP cli
 set `VELTRA_API_KEY` (get a key at [veltradata.io](https://veltradata.io)). There is nothing to
 install first: `npx` fetches the package on the assistant's first launch.
 
+### Claude Code
+
+One command:
+
+```bash
+claude mcp add veltra -e VELTRA_API_KEY=your-key -- npx -y veltra-mcp
+```
+
 ### Claude Desktop
 
 Add to `claude_desktop_config.json`:
