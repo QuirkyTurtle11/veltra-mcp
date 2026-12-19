@@ -9,6 +9,7 @@
  * Configure it in your assistant (e.g. Claude Desktop) — see the README.
  */
 
+import { createRequire } from 'node:module'
 import { McpServer } from '@modelcontextprotocol/sdk/server/mcp.js'
 import { StdioServerTransport } from '@modelcontextprotocol/sdk/server/stdio.js'
 import { z } from 'zod'
@@ -20,7 +21,11 @@ import { getWalletHistory } from './tools.js'
 // would only show the user a generic "server failed to start" with nothing to act on.
 const client = new Veltra({ apiKey: process.env.VELTRA_API_KEY ?? 'none' })
 
-const server = new McpServer({ name: 'veltra', version: '0.1.0' })
+// Read from package.json so the version clients display cannot drift from the published one.
+// `../package.json` resolves from both src/ (tsx) and dist/ (published build).
+const { version } = createRequire(import.meta.url)('../package.json') as { version: string }
+
+const server = new McpServer({ name: 'veltra', version })
 
 server.registerTool(
   'get_wallet_history',
