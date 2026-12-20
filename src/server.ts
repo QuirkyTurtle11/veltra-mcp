@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * veltra-mcp — a Model Context Protocol server that gives AI assistants tools to query the
+ * @veltradata/mcp — a Model Context Protocol server that gives AI assistants tools to query the
  * Veltra wallet trade-history API over stdio.
  *
  * Tools:

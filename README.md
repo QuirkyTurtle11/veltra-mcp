@@ -1,7 +1,7 @@
 # veltra-mcp
 
-[![npm version](https://img.shields.io/npm/v/veltra-mcp.svg)](https://www.npmjs.com/package/veltra-mcp)
-[![license](https://img.shields.io/npm/l/veltra-mcp.svg)](./LICENSE)
+[![npm version](https://img.shields.io/npm/v/@veltradata/mcp.svg)](https://www.npmjs.com/package/@veltradata/mcp)
+[![license](https://img.shields.io/npm/l/@veltradata/mcp.svg)](./LICENSE)
 
 A [Model Context Protocol](https://modelcontextprotocol.io) server for the
 [Veltra](https://veltradata.io) wallet trade-history API. Ask Claude Code, Claude Desktop,
@@ -26,7 +26,7 @@ install first: `npx` fetches the package on the assistant's first launch.
 One command:
 
 ```bash
-claude mcp add veltra -e VELTRA_API_KEY=your-key -- npx -y veltra-mcp
+claude mcp add veltra -e VELTRA_API_KEY=your-key -- npx -y @veltradata/mcp
 ```
 
 ### Claude Desktop
@@ -38,7 +38,7 @@ Add to `claude_desktop_config.json`:
   "mcpServers": {
     "veltra": {
       "command": "npx",
-      "args": ["-y", "veltra-mcp"],
+      "args": ["-y", "@veltradata/mcp"],
       "env": { "VELTRA_API_KEY": "your-key" }
     }
   }
@@ -54,7 +54,7 @@ Add to `.cursor/mcp.json` (or the global MCP settings):
   "mcpServers": {
     "veltra": {
       "command": "npx",
-      "args": ["-y", "veltra-mcp"],
+      "args": ["-y", "@veltradata/mcp"],
       "env": { "VELTRA_API_KEY": "your-key" }
     }
   }
@@ -70,8 +70,8 @@ Requires Node.js 18+.
 
 - [API documentation](https://veltradata.io/docs)
 - [Pricing](https://veltradata.io/docs/pricing) (100,000 trades free, no card)
-- [veltra-sdk](https://github.com/QuirkyTurtle11/veltra-sdk) for the same API from TypeScript
-- [veltra-cli](https://github.com/QuirkyTurtle11/veltra-cli) for the same API from a terminal
+- [@veltradata/sdk](https://github.com/QuirkyTurtle11/veltra-sdk) for the same API from TypeScript
+- [@veltradata/cli](https://github.com/QuirkyTurtle11/veltra-cli) for the same API from a terminal
 
 ## Contributing
 
