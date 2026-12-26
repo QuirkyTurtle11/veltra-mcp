@@ -1,9 +1,10 @@
 {
   "name": "@veltradata/mcp",
+  "mcpName": "io.github.QuirkyTurtle11/veltra-mcp",
   "publishConfig": {
     "access": "public"
   },
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "Model Context Protocol server for the Veltra wallet trade-history API: gives AI assistants a get_wallet_history tool.",
   "type": "module",
   "engines": {
